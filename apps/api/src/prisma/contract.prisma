@@ -1,0 +1,23 @@
+// use prisma-next
+
+model Admin{
+  id String @id @default(uuid())
+  email String @unique
+  password String
+  role String @default("SUPERADMIN") 
+  createdAt  DateTime @default(now())
+  updatedAt temporal.updatedAt()
+}
+
+model Blog{
+  id String @id @default(uuid())
+  title String @unique()
+  body String 
+  trending Boolean @default(false)
+  featured Boolean @default(false)
+  tags String 
+  metaTags String 
+  thumbnail String
+  createdAt DateTime @default(now())
+  updatedAt temporal.updatedAt()
+}
